@@ -17,21 +17,6 @@ const form = reactive<LoginRequest>({
   password: '123456',
 })
 
-/** 演示账号：每个角色保留一个账号，学号按 1001-1007 连续编号 */
-const demoAccounts = [
-  { studentId: '1001', role: '观察会员' },
-  { studentId: '1002', role: '正式会员' },
-  { studentId: '1003', role: '队长' },
-  { studentId: '1004', role: '干事' },
-  { studentId: '1005', role: '助理教练' },
-  { studentId: '1006', role: '会长/副会长' },
-  { studentId: '1007', role: '指导老师' },
-]
-
-function fillAccount(studentId: string) {
-  form.studentId = studentId
-}
-
 const rules: FormRules<LoginRequest> = {
   studentId: [
     { required: true, message: '请输入学号', trigger: 'blur' },
@@ -126,26 +111,6 @@ async function handleSubmit() {
             登 录
           </el-button>
         </el-form>
-
-        <div class="demo-tip">
-          <el-icon><InfoFilled /></el-icon>
-          <div class="demo-content">
-            <p>演示环境：密码任意，学号决定登录身份（点击学号直接填入）。</p>
-            <div class="demo-accounts">
-              <button
-                v-for="account in demoAccounts"
-                :key="account.studentId"
-                type="button"
-                class="demo-account"
-                :class="{ active: form.studentId === account.studentId }"
-                @click="fillAccount(account.studentId)"
-              >
-                <span class="mono">{{ account.studentId }}</span>
-                {{ account.role }}
-              </button>
-            </div>
-          </div>
-        </div>
       </div>
 
       <footer>© 2026 中南民族大学 ICPC 协会 · Aurora 4</footer>
@@ -301,57 +266,6 @@ async function handleSubmit() {
   font-size: 16px;
   letter-spacing: 4px;
   border-radius: 10px;
-}
-
-.demo-tip {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 22px;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  background: var(--primary-lighter);
-  color: var(--primary-deep);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.demo-content p {
-  margin: 0;
-}
-
-.demo-accounts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-}
-
-.demo-account {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 8px;
-  border: 1px solid rgba(91, 155, 213, 0.28);
-  border-radius: var(--radius-pill);
-  background: #fff;
-  color: var(--primary-deep);
-  font-size: 11px;
-  cursor: pointer;
-  transition:
-    background 0.16s ease,
-    border-color 0.16s ease;
-}
-
-.demo-account:hover,
-.demo-account.active {
-  background: var(--primary-light);
-  border-color: var(--primary);
-  color: var(--primary-deep);
-}
-
-.demo-account .mono {
-  font-weight: 600;
 }
 
 footer {

@@ -62,17 +62,13 @@ describe('LoginView', () => {
     vi.clearAllMocks()
   })
 
-  it('【清单 1】登录页正常渲染：标题、输入框与演示账号', () => {
+  it('【清单 1】登录页正常渲染：标题与输入框', () => {
     renderLoginPage()
 
     expect(screen.getByRole('heading', { name: /登录/i })).toBeInTheDocument()
     expect(screen.getByText(/使用学号与密码进入系统/i)).toBeInTheDocument()
     expect(screen.getByPlaceholderText(/请输入学号/i)).toBeInTheDocument()
     expect(screen.getByPlaceholderText(/请输入密码/i)).toBeInTheDocument()
-
-    // 演示账号 chip：学号 + 身份（1001/1002 均为会长/副会长）
-    expect(screen.getByRole('button', { name: /1001/ })).toBeInTheDocument()
-    expect(screen.getAllByText('会长/副会长').length).toBeGreaterThan(0)
   })
 
   it('【清单 4】用户登录：填写学号与密码后携带参数调用登录接口并提示成功', async () => {
