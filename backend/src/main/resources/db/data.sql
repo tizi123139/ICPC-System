@@ -757,6 +757,65 @@ INSERT IGNORE INTO problem_link (target_type, target_id, problem_id, sort_order)
     ('CONTEST', 204, 309, 4),
     ('CONTEST', 205, 310, 5);
 
+-- 赛事 206-210 的题目列表（仅使用公开题目，避免观察会员看不到）
+INSERT IGNORE INTO problem_link (target_type, target_id, problem_id, sort_order) VALUES
+    ('CONTEST', 206, 100, 0), ('CONTEST', 206, 101, 1), ('CONTEST', 206, 102, 2),
+    ('CONTEST', 206, 103, 3), ('CONTEST', 206, 104, 4), ('CONTEST', 206, 105, 5),
+    ('CONTEST', 206, 107, 6), ('CONTEST', 206, 110, 7),
+    ('CONTEST', 207, 100, 0), ('CONTEST', 207, 101, 1), ('CONTEST', 207, 102, 2),
+    ('CONTEST', 207, 103, 3), ('CONTEST', 207, 104, 4), ('CONTEST', 207, 107, 5),
+    ('CONTEST', 207, 108, 6), ('CONTEST', 207, 110, 7),
+    ('CONTEST', 208, 100, 0), ('CONTEST', 208, 101, 1), ('CONTEST', 208, 102, 2),
+    ('CONTEST', 208, 103, 3), ('CONTEST', 208, 104, 4), ('CONTEST', 208, 105, 5),
+    ('CONTEST', 208, 108, 6), ('CONTEST', 208, 110, 7),
+    ('CONTEST', 209, 100, 0), ('CONTEST', 209, 101, 1), ('CONTEST', 209, 102, 2),
+    ('CONTEST', 209, 103, 3), ('CONTEST', 209, 104, 4), ('CONTEST', 209, 105, 5),
+    ('CONTEST', 209, 107, 6), ('CONTEST', 209, 108, 7),
+    ('CONTEST', 210, 100, 0), ('CONTEST', 210, 101, 1), ('CONTEST', 210, 102, 2),
+    ('CONTEST', 210, 103, 3), ('CONTEST', 210, 104, 4), ('CONTEST', 210, 105, 5),
+    ('CONTEST', 210, 107, 6), ('CONTEST', 210, 110, 7);
+
+-- 赛事报名：覆盖 5、201-210，保证「我的报名」与实时榜单有数据
+INSERT IGNORE INTO application (apply_id, type, target_id, applicant_id, team_id, apply_data,
+                                status, audit_remark, auditor_id, apply_time, audit_time,
+                                create_time, update_time, deleted) VALUES
+    (301, 'CONTEST_REGISTER', 206, 201, 201, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-11-20 10:00:00', '2026-11-20 14:00:00', '2026-11-20 10:00:00', NOW(), 0),
+    (302, 'CONTEST_REGISTER', 206, 202, 202, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-11-20 10:30:00', '2026-11-20 14:00:00', '2026-11-20 10:30:00', NOW(), 0),
+    (303, 'CONTEST_REGISTER', 206, 5, NULL, '{"grade":"2023级","memberCount":1,"remark":"个人报名，检验近期训练成果。"}', 'APPROVED', NULL, 6, '2026-11-20 11:00:00', '2026-11-20 14:00:00', '2026-11-20 11:00:00', NOW(), 0),
+    (304, 'CONTEST_REGISTER', 207, 203, 203, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-11-21 09:00:00', '2026-11-21 10:00:00', '2026-11-21 09:00:00', NOW(), 0),
+    (305, 'CONTEST_REGISTER', 207, 204, 204, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-11-21 09:20:00', '2026-11-21 10:00:00', '2026-11-21 09:20:00', NOW(), 0),
+    (306, 'CONTEST_REGISTER', 207, 5, NULL, '{"grade":"2023级","memberCount":1}', 'APPROVED', NULL, 6, '2026-11-21 09:40:00', '2026-11-21 10:00:00', '2026-11-21 09:40:00', NOW(), 0),
+    (307, 'CONTEST_REGISTER', 208, 205, 205, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-11-22 09:00:00', '2026-11-22 10:00:00', '2026-11-22 09:00:00', NOW(), 0),
+    (308, 'CONTEST_REGISTER', 208, 206, 206, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-11-22 09:20:00', '2026-11-22 10:00:00', '2026-11-22 09:20:00', NOW(), 0),
+    (309, 'CONTEST_REGISTER', 208, 5, NULL, '{"grade":"2023级","memberCount":1}', 'APPROVED', NULL, 6, '2026-11-22 09:40:00', '2026-11-22 10:00:00', '2026-11-22 09:40:00', NOW(), 0),
+    (310, 'CONTEST_REGISTER', 209, 201, 201, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-11-23 09:00:00', '2026-11-23 10:00:00', '2026-11-23 09:00:00', NOW(), 0),
+    (311, 'CONTEST_REGISTER', 209, 202, 202, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-11-23 09:20:00', '2026-11-23 10:00:00', '2026-11-23 09:20:00', NOW(), 0),
+    (312, 'CONTEST_REGISTER', 209, 5, NULL, '{"grade":"2023级","memberCount":1}', 'APPROVED', NULL, 6, '2026-11-23 09:40:00', '2026-11-23 10:00:00', '2026-11-23 09:40:00', NOW(), 0),
+    (313, 'CONTEST_REGISTER', 210, 201, 201, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-11-24 09:00:00', '2026-11-24 10:00:00', '2026-11-24 09:00:00', NOW(), 0),
+    (314, 'CONTEST_REGISTER', 210, 202, 202, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-11-24 09:10:00', '2026-11-24 10:00:00', '2026-11-24 09:10:00', NOW(), 0),
+    (315, 'CONTEST_REGISTER', 210, 203, 203, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-11-24 09:20:00', '2026-11-24 10:00:00', '2026-11-24 09:20:00', NOW(), 0),
+    (316, 'CONTEST_REGISTER', 210, 5, NULL, '{"grade":"2023级","memberCount":1,"remark":"个人报名参赛。"}', 'APPROVED', NULL, 6, '2026-11-24 09:30:00', '2026-11-24 10:00:00', '2026-11-24 09:30:00', NOW(), 0),
+    (317, 'CONTEST_REGISTER', 210, 3, NULL, '{"grade":"2024级","memberCount":1}', 'APPROVED', NULL, 6, '2026-11-24 09:35:00', '2026-11-24 10:00:00', '2026-11-24 09:35:00', NOW(), 0),
+    (318, 'CONTEST_REGISTER', 210, 4, NULL, '{"grade":"2024级","memberCount":1}', 'APPROVED', NULL, 6, '2026-11-24 09:40:00', '2026-11-24 10:00:00', '2026-11-24 09:40:00', NOW(), 0),
+    (319, 'CONTEST_REGISTER', 210, 6, NULL, '{"grade":"2022级","memberCount":1}', 'APPROVED', NULL, 6, '2026-11-24 09:45:00', '2026-11-24 10:00:00', '2026-11-24 09:45:00', NOW(), 0),
+    (320, 'CONTEST_REGISTER', 210, 11, NULL, '{"grade":"2023级","memberCount":1}', 'APPROVED', NULL, 6, '2026-11-24 09:50:00', '2026-11-24 10:00:00', '2026-11-24 09:50:00', NOW(), 0),
+    (321, 'CONTEST_REGISTER', 210, 204, 204, '{"grade":"2026级","memberCount":3}', 'PENDING', NULL, NULL, '2026-11-25 09:00:00', NULL, '2026-11-25 09:00:00', NOW(), 0),
+    (322, 'CONTEST_REGISTER', 210, 205, 205, '{"grade":"2026级","memberCount":3}', 'PENDING', NULL, NULL, '2026-11-25 09:20:00', NULL, '2026-11-25 09:20:00', NOW(), 0),
+    (330, 'CONTEST_REGISTER', 5, 201, 201, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-11-18 10:00:00', '2026-11-18 12:00:00', '2026-11-18 10:00:00', NOW(), 0),
+    (331, 'CONTEST_REGISTER', 5, 202, 202, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-11-18 10:20:00', '2026-11-18 12:00:00', '2026-11-18 10:20:00', NOW(), 0),
+    (332, 'CONTEST_REGISTER', 5, 5, NULL, '{"grade":"2023级","memberCount":1}', 'APPROVED', NULL, 6, '2026-11-18 10:40:00', '2026-11-18 12:00:00', '2026-11-18 10:40:00', NOW(), 0),
+    (333, 'CONTEST_REGISTER', 201, 201, 201, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-10-05 10:00:00', '2026-10-05 12:00:00', '2026-10-05 10:00:00', NOW(), 0),
+    (334, 'CONTEST_REGISTER', 201, 202, 202, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-10-05 10:20:00', '2026-10-05 12:00:00', '2026-10-05 10:20:00', NOW(), 0),
+    (335, 'CONTEST_REGISTER', 202, 203, 203, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-10-12 10:00:00', '2026-10-12 12:00:00', '2026-10-12 10:00:00', NOW(), 0),
+    (336, 'CONTEST_REGISTER', 202, 204, 204, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-10-12 10:20:00', '2026-10-12 12:00:00', '2026-10-12 10:20:00', NOW(), 0),
+    (337, 'CONTEST_REGISTER', 203, 205, 205, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-10-19 10:00:00', '2026-10-19 12:00:00', '2026-10-19 10:00:00', NOW(), 0),
+    (338, 'CONTEST_REGISTER', 203, 206, 206, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-10-19 10:20:00', '2026-10-19 12:00:00', '2026-10-19 10:20:00', NOW(), 0),
+    (339, 'CONTEST_REGISTER', 204, 207, 207, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-10-26 10:00:00', '2026-10-26 12:00:00', '2026-10-26 10:00:00', NOW(), 0),
+    (340, 'CONTEST_REGISTER', 204, 5, NULL, '{"grade":"2023级","memberCount":1}', 'APPROVED', NULL, 6, '2026-10-26 10:20:00', '2026-10-26 12:00:00', '2026-10-26 10:20:00', NOW(), 0),
+    (341, 'CONTEST_REGISTER', 205, 201, 201, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-11-15 10:00:00', '2026-11-15 12:00:00', '2026-11-15 10:00:00', NOW(), 0),
+    (342, 'CONTEST_REGISTER', 205, 202, 202, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-11-15 10:20:00', '2026-11-15 12:00:00', '2026-11-15 10:20:00', NOW(), 0),
+    (343, 'CONTEST_REGISTER', 205, 203, 203, '{"grade":"2026级","memberCount":3}', 'APPROVED', NULL, 5, '2026-11-15 10:40:00', '2026-11-15 12:00:00', '2026-11-15 10:40:00', NOW(), 0);
+
 -- ==================== 补充演示数据：集训（10 期） ====================
 INSERT IGNORE INTO camp (camp_id, type, name, start_time, end_time, location, registration_deadline, description, requirements, status, creator_id, create_time, update_time, deleted) VALUES
     (201, 'WINTER', '2027 年寒假集训（一）', '2027-01-10 00:00:00', '2027-01-24 00:00:00', '计算机学院实验楼 A301', '2027-01-05 00:00:00', '集中训练与专题讲解，结营安排选拔赛。', NULL, 'ANNOUNCED', 6, NOW(), NOW(), 0),
